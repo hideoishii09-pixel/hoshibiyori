@@ -1,0 +1,1111 @@
+/* 共通設定 */
+:root {
+  --paper: #fffaf2;
+  --brown: #513532;
+  --ink: #583936;
+  --gold: #bf812f;
+  --rose: #bb5149;
+  --line: #efdcca;
+  --mincho: "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP",serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1rem/1.7 "Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo","Noto Sans CJK JP",sans-serif;
+  background: var(--paper);
+}
+
+button,select {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button:focus-visible,select:focus-visible {
+  outline: 3px solid #a46623;
+  outline-offset: 4px;
+}
+
+button:hover {
+  color: var(--rose);
+}
+
+svg,img {
+  display: block;
+  flex-shrink: 0;
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+h1,h2,h3,.serif {
+  font-family: var(--mincho);
+  font-weight: 700;
+}
+
+/* ヘッダーとナビゲーション */
+header {
+  background: #fffdf7;
+  border-bottom: 1px solid #eccdb6;
+}
+
+.bar,nav,.flex,.brand,.calendar,.date,.title,.pair,.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar {
+  max-width: 1192px;
+  margin: auto;
+  justify-content: space-between;
+  height: 78px;
+  padding: 0 36px;
+}
+
+.brand {
+  gap: 10px;
+  font: 700 1.87rem var(--mincho);
+  letter-spacing: .085em;
+}
+
+.brand img {
+  width: 49px;
+  height: 49px;
+}
+
+nav {
+  align-self: stretch;
+  gap: 36px;
+  font-size: .96rem;
+  font-weight: 600;
+}
+
+.nav-btn {
+  height: 100%;
+  position: relative;
+  gap: 8px;
+}
+
+.nav-btn.on {
+  color: var(--rose);
+}
+
+.nav-btn.on:after {
+  content: "";
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: #d57560;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #dfb99b;
+  border-radius: 32px;
+  padding: 9px 19px;
+  font-size: .91rem;
+  font-weight: 600;
+  background: #fffdf8;
+}
+
+.pill:hover {
+  background: #fff1df;
+  border-color: #d48766;
+}
+
+.icon {
+  width: 1.34em;
+  height: 1.34em;
+}
+
+/* 空のイラストと日付の切り替え */
+#sky {
+  position: relative;
+  height: clamp(216px,17.7vw,295px);
+  background: radial-gradient(ellipse 45% 85% at 50% 90%,#fff9dcaa,transparent),linear-gradient(#fbd2c9 0%,#ffe6cb 76%,#ffecd7);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#scenery,#scenery > img,#sky:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+#sky:after {
+  content: "";
+  background-image: url("../image/paper.svg");
+  opacity: .32;
+  mix-blend-mode: multiply;
+}
+
+#scenery .orb {
+  height: 100%;
+  width: auto;
+  left: 19%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+#scenery .solar {
+  left: 81%;
+}
+
+.banner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 1.9vw;
+}
+
+.ornament {
+  width: 178px;
+  color: #bb782c;
+  margin-bottom: 9px;
+}
+
+h1 {
+  color: #502e2d;
+  letter-spacing: .115em;
+  text-indent: .115em;
+  font-size: clamp(2.6rem,3.7vw,4rem);
+  line-height: 1.4;
+}
+
+.date {
+  position: relative;
+  gap: 20px;
+  margin-top: 17px;
+}
+
+.round {
+  background: #fffaf1bf;
+  color: #8f563c;
+  border: 1px solid #dba780;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+}
+
+.round:hover {
+  background: #fff;
+  color: #9e4943;
+}
+
+.calendar {
+  font-size: 1.15rem;
+  gap: 9px;
+  font-weight: 500;
+  letter-spacing: .045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar .icon {
+  width: 21px;
+  color: #915d42;
+}
+
+#today {
+  position: absolute;
+  top: calc(100% + 5px);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #8d443e;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+/* 星座一覧 */
+main {
+  width: min(1100px,92%);
+  margin: 0 auto;
+  padding: 22px 0 0;
+}
+
+.title {
+  font-size: 1.4rem;
+  letter-spacing: .075em;
+  text-align: center;
+  margin: 0 0 24px;
+  gap: 16px;
+  line-height: 1.6;
+}
+
+.title img:last-child {
+  transform: scaleX(-1);
+}
+
+.title img {
+  width: 42px;
+  color: #cb8935;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 19px 18px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px 17px;
+  background: linear-gradient(155deg,#fffefa,#fffdf9 75%,#fff8ec);
+  border: 1px solid #edd6c1;
+  border-radius: 21px;
+  box-shadow: 0 4px 9px #a5643510,0 2px 0 #e6c6a328;
+  transition: transform .22s,border-color .22s,box-shadow .22s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #d99060;
+  box-shadow: 0 9px 16px #ac69351f;
+}
+
+.glyph {
+  width: 22px;
+  height: 22px;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: #c88948;
+}
+
+.art {
+  width: 85%;
+  max-width: 140px;
+  aspect-ratio: 1.11;
+  overflow: visible;
+  transition: transform .22s;
+}
+
+.card:hover .art {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.label {
+  font: 700 1.27rem/1.65 var(--mincho);
+  letter-spacing: .065em;
+}
+
+.range {
+  font-size: .9rem;
+  color: #836358;
+  letter-spacing: .035em;
+  font-family: Georgia,"Yu Gothic Medium",sans-serif;
+  font-variant-numeric: lining-nums;
+  margin-top: 1px;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #a7774a;
+  font-size: .81rem;
+  padding: 36px 0 30px;
+}
+
+footer:before,footer:after {
+  content: "";
+  width: 50px;
+  height: 1px;
+  background: #ead1ad;
+}
+
+/* 誕生日と日付のダイアログ */
+dialog {
+  width: min(430px,93%);
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  color: var(--brown);
+  background: var(--paper);
+  box-shadow: 0 18px 70px #50201628;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: #42202170;
+  backdrop-filter: blur(4px);
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+dialog h2 {
+  font-size: 1.42rem;
+  letter-spacing: .06em;
+  margin: 6px 0 12px;
+}
+
+dialog .ornament {
+  margin: auto;
+}
+
+dialog p {
+  font-size: .94rem;
+}
+
+.pair {
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.pair label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+select {
+  appearance: none;
+  padding: 11px 38px 11px 20px;
+  border: 1px solid #dfbfa7;
+  border-radius: 12px;
+  background: white url("../image/chevron.svg") no-repeat center right 12px;
+}
+
+.primary {
+  padding: 12px 24px;
+  border-radius: 28px;
+  background: #aa4840;
+  color: #fff;
+  font-weight: 600;
+  width: 100%;
+  letter-spacing: .06em;
+}
+
+.primary:hover {
+  background: #933832;
+  color: #fff;
+}
+
+#birthPreview {
+  height: 92px;
+  gap: 10px;
+  font-size: 1.35rem;
+  margin: -10px 0 14px;
+}
+
+#birthPreview .art {
+  width: 96px;
+}
+
+#picker input {
+  display: block;
+  border: 1px solid #d69d79;
+  border-radius: 9px;
+  padding: 10px;
+  margin: 20px auto;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+
+/* 星座ごとの運勢 */
+.result {
+  max-width: 870px;
+  margin: auto;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.tools .pill {
+  padding: 7px 16px;
+}
+
+.tools .picked {
+  color: #af4038;
+  background: #ffe9df;
+}
+
+.panel {
+  border: 1px solid #ebd3bb;
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 0 4px 12px #9951260b;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  align-items: center;
+  padding: 30px 40px 32px 10px;
+  gap: 28px;
+}
+
+.portrait {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.portrait .art {
+  width: 85%;
+  max-width: 184px;
+}
+
+.portrait .label {
+  font-size: 1.5rem;
+}
+
+.reading h2 {
+  font-size: 1.55rem;
+  margin: 14px 0 10px;
+  line-height: 1.55;
+}
+
+.reading p,.topic p {
+  line-height: 1.95;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 1.17rem;
+  font-weight: bold;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #e69d29;
+}
+
+.stars img {
+  width: 21px;
+  height: 21px;
+}
+
+.rank {
+  border: 1px solid #ebc799;
+  border-radius: 24px;
+  font-size: .89rem;
+  background: #fff2d8;
+  color: #92532b;
+  padding: 3px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.topic {
+  padding: 22px;
+}
+
+.topic h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+.topic h3 svg,.tools svg,.nav-btn svg,.pill svg {
+  color: #b87245;
+}
+
+.topic:first-child h3 svg,.on svg,.picked svg {
+  color: #c45654;
+}
+
+.topic .stars {
+  margin: 10px 0 4px;
+}
+
+.lucky {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: #ffeedf;
+  border-radius: 20px;
+  margin-top: 18px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.lucky section+section {
+  border-left: 1px solid #e8c5a4;
+}
+
+.lucky h3 {
+  font: 500 .9rem/1.7 "Yu Gothic Medium",sans-serif;
+  color: #86533e;
+}
+
+.lucky b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #99542340;
+  border-radius: 50%;
+}
+
+/* 12星座ランキング */
+#ranking {
+  max-width: 960px;
+  margin: auto;
+}
+
+.rankings {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.rankings .card {
+  padding: 14px 8px 22px;
+}
+
+.rankings .rank {
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+.rankings .card:first-child {
+  border-color: #e2b049;
+  background: #fff8e3;
+}
+
+.rankings .card:nth-child(2) .rank {
+  background: #eff2f4;
+  border-color: #bcc2c8;
+  color: #61717d;
+}
+
+.rankings .card:nth-child(3) .rank {
+  background: #ffe3cf;
+  color: #9e5936;
+  border-color: #dda782;
+}
+
+.rankings .stars {
+  margin-top: 6px;
+}
+
+.rankings .minor {
+  flex-direction: row;
+  padding: 10px;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.minor .art {
+  width: 28%;
+}
+
+.minor .label {
+  font-size: 1.1rem;
+}
+
+.minor .stars {
+  display: flex;
+}
+
+.minor .stars img {
+  width: 16px;
+  height: 16px;
+}
+
+.minor b {
+  font-family: var(--mincho);
+  width: 44px;
+}
+
+.favorite {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  color: #c8564c;
+}
+
+/* 画面サイズに合わせた調整 */
+@media (max-width:1000px) {
+  .grid {
+    gap: 12px;
+  }
+  .card {
+    padding: 19px 0 12px;
+  }
+  .glyph {
+    width: 19px;
+    height: 19px;
+    left: 10px;
+    top: 10px;
+  }
+  .art {
+    width: 91%;
+  }
+  .bar {
+    padding: 0 4%;
+  }
+  .title {
+    font-size: 1.24rem;
+  }
+  nav {
+    gap: 22px;
+  }
+  .label {
+    font-size: 1.14rem;
+  }
+  .minor .art {
+    width: 23%;
+  }
+  .rankings .minor {
+    gap: 5px;
+  }
+  .banner {
+    padding-bottom: 18px;
+  }
+}
+
+@media (max-width:800px) {
+  .grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+  .card {
+    padding-top: 10px;
+  }
+  .art {
+    width: 82%;
+  }
+  .brand {
+    font-size: 1.5rem;
+    gap: 5px;
+  }
+  .brand img {
+    width: 40px;
+  }
+  .bar {
+    height: 66px;
+  }
+  nav {
+    font-size: .88rem;
+    gap: 18px;
+  }
+  .pill {
+    padding: 8px 13px;
+    font-size: .85rem;
+  }
+  .topics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .topic .stars {
+    margin: 0 0 0 auto;
+  }
+  .topic h3 {
+    display: inline-flex;
+  }
+  .topic>.stars {
+    float: right;
+    margin-top: 5px;
+  }
+  .topic p {
+    margin-top: 8px;
+  }
+  .overview {
+    gap: 12px;
+    padding-right: 20px;
+  }
+  .rankings {
+    gap: 10px;
+  }
+  .minor .stars img {
+    width: 13px;
+    height: 13px;
+  }
+  .minor b {
+    font-size: .9rem;
+    width: 32px;
+  }
+  .minor .label {
+    font-size: .97rem;
+  }
+  .calendar {
+    font-size: 1rem;
+  }
+  .date {
+    gap: 12px;
+  }
+  #sky {
+    height: 196px;
+  }
+  #scenery .orb {
+    left: 14%;
+    height: 88%;
+    top: 10%;
+  }
+  #scenery .solar {
+    left: 86%;
+  }
+  h1 {
+    font-size: 2.2rem;
+  }
+  .ornament {
+    width: 140px;
+  }
+}
+
+@media (max-width:650px) {
+  .bar {
+    height: 62px;
+    padding: 0 4%;
+  }
+  .brand {
+    font-size: 1.27rem;
+    letter-spacing: .045em;
+    gap: 2px;
+  }
+  .brand img {
+    width: 35px;
+  }
+  nav {
+    gap: 15px;
+    font-size: .8rem;
+  }
+  .nav-btn {
+    gap: 4px;
+  }
+  nav .pill {
+    font-size: .8rem;
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .optional,nav .nav-btn svg {
+    display: none;
+  }
+  #sky {
+    height: 175px;
+  }
+  #scenery .orb {
+    height: 62%;
+    left: 8%;
+    top: 25%;
+  }
+  #scenery .solar {
+    left: 92%;
+  }
+  .ornament {
+    width: 115px;
+    margin-bottom: 7px;
+  }
+  h1 {
+    font-size: 1.86rem;
+    letter-spacing: .065em;
+  }
+  .date {
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .calendar {
+    font-size: .94rem;
+    letter-spacing: 0;
+  }
+  .calendar svg {
+    display: none;
+  }
+  .round {
+    width: 28px;
+    height: 28px;
+  }
+  .round svg {
+    width: 17px;
+  }
+  .banner {
+    padding-bottom: 21px;
+  }
+  #today {
+    font-size: .79rem;
+  }
+  main {
+    padding-top: 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px 10px;
+  }
+  .title {
+    font-size: 1.05rem;
+    letter-spacing: .035em;
+    gap: 9px;
+    margin-bottom: 17px;
+  }
+  .title img {
+    width: 28px;
+  }
+  .card {
+    border-radius: 16px;
+    padding: 13px 0 10px;
+  }
+  .label {
+    font-size: 1.02rem;
+  }
+  .art {
+    width: 88%;
+    max-width: 118px;
+  }
+  .range {
+    font-size: .8rem;
+    letter-spacing: .005em;
+  }
+  .glyph {
+    top: 8px;
+    left: 8px;
+    width: 16px;
+    height: 16px;
+  }
+  .favorite {
+    right: 7px;
+    top: 7px;
+    width: 16px;
+  }
+  .overview {
+    display: block;
+    padding: 12px 20px 20px;
+  }
+  .portrait .art {
+    max-width: 125px;
+  }
+  .portrait .label {
+    font-size: 1.3rem;
+  }
+  .score {
+    font-size: 1rem;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .rank {
+    font-size: .78rem;
+    padding: 3px 9px;
+  }
+  .stars img {
+    width: 18px;
+    height: 18px;
+  }
+  .reading h2 {
+    font-size: 1.24rem;
+  }
+  .tools .pill {
+    font-size: .8rem;
+    padding: 7px 10px;
+  }
+  .lucky {
+    display: block;
+    padding: 10px 18px;
+  }
+  .lucky section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .lucky section+section {
+    border-left: none;
+    border-top: 1px solid #e8c5a4;
+  }
+  .lucky b {
+    margin: 0;
+  }
+  .rankings {
+    display: flex;
+    flex-direction: column;
+  }
+  .rankings .card {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 8px 12px;
+  }
+  .rankings .art {
+    width: 24%;
+    max-width: 95px;
+  }
+  .rankings .rank,.minor b {
+    margin: 0;
+    width: 58px;
+    justify-content: center;
+    display: flex;
+    font-size: .85rem;
+    padding: 3px;
+    gap: 2px;
+  }
+  .rankings .label {
+    font-size: 1.07rem;
+  }
+  .rankings .stars {
+    display: flex;
+  }
+  .rankings .stars img {
+    width: 16px;
+    height: 16px;
+  }
+  .rankings .favorite {
+    top: 15px;
+    right: 12px;
+  }
+}
+
+@media (max-width:390px) {
+  nav {
+    gap: 10px;
+    font-size: .77rem;
+  }
+  .brand {
+    font-size: 1.12rem;
+  }
+  .brand img {
+    width: 30px;
+  }
+  .title {
+    font-size: .96rem;
+    gap: 6px;
+  }
+  .label {
+    font-size: .95rem;
+  }
+  .range {
+    font-size: .76rem;
+  }
+  .art {
+    width: 94%;
+  }
+  .grid {
+    gap: 9px 7px;
+  }
+  .calendar {
+    font-size: .87rem;
+  }
+  .nav-btn.on:after {
+    height: 2px;
+  }
+  nav .pill {
+    font-size: .77rem;
+    padding: 6px 8px;
+  }
+  #scenery .orb {
+    height: 54%;
+    top: 32%;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    transition: none!important;
+  }
+}
+
+h1.long {
+  font-size: clamp(1.7rem,3vw,3.5rem);
+}
+
+@media (max-width:930px) {
+  #scenery > img:first-child {
+    mask-image: linear-gradient(to right,black 18%,transparent 31% 69%,black 82%);
+  }
+}
+
+@media (max-width:650px) {
+  h1.long {
+    font-size: min(5.5vw,1.7rem);
+    letter-spacing: .01em;
+  }
+  h1 {
+    font-size: min(7.4vw,1.86rem);
+  }
+  .date {
+    gap: 6px;
+  }
+  #scenery .orb {
+    height: min(26vw,110px);
+    top: auto;
+    bottom: 15%;
+  }
+  #scenery > img:first-child {
+    mask-image: linear-gradient(to right,black 10%,transparent 22% 78%,black 90%);
+  }
+}
+
+@media (max-width:360px) {
+  .calendar {
+    font-size: .8rem;
+  }
+  .date {
+    gap: 3px;
+  }
+  .range {
+    font-size: .73rem;
+  }
+  .tools .pill {
+    font-size: .73rem;
+    gap: 3px;
+  }
+  .score {
+    gap: 4px;
+  }
+  .score .stars {
+    gap: 1px;
+  }
+  .score .stars img {
+    width: 16px;
+  }
+}
